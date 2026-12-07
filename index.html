@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--
+  Privacy: the photo lives in the URL fragment (#...), which browsers never send
+  to the server. This policy additionally forbids the page from making ANY
+  network request (connect-src 'none') and from loading third-party code, so the
+  photo cannot leave the phone even if this page were tampered with.
+-->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#efebe4">
+<title>Recollect</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<main>
+  <div id="print" class="print" hidden>
+    <img id="photo" alt="Your Recollect photo">
+  </div>
+
+  <div id="empty" class="msg" hidden>
+    <h1>Recollect</h1>
+    <p>Tap your phone on a Recollect camera to get the photo.</p>
+  </div>
+
+  <div id="error" class="msg" hidden>
+    <h1>Couldn't read this photo</h1>
+    <p>Hold your phone on the camera a little longer and try again.</p>
+    <p class="detail" id="errdetail"></p>
+  </div>
+
+  <div id="actions" hidden>
+    <button id="save" class="btn" type="button">Save photo</button>
+    <p id="hint" class="hint" hidden>Press and hold the photo, then tap <b>Save to Photos</b>.</p>
+    <p id="status" class="status" aria-live="polite"></p>
+  </div>
+
+  <p id="stats" class="stats"></p>
+</main>
+<script src="viewer.js?v=2"></script>
+</body>
+</html>
